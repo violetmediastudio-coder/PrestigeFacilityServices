@@ -13,9 +13,10 @@
   <meta property="og:description" content="8 years experience. 3,000+ properties cleaned. Perth's trusted vacate and pre-sale cleaning specialists." />
   <meta property="og:type" content="website" />
 
-  <!-- Favicon Package (realfavicongenerator.net) -->
+  <!-- Favicon Package -->
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
 
@@ -23,6 +24,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <!-- Security Headers via Meta -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -107,6 +112,41 @@
     .text-gold { color: var(--gold); }
     .text-emerald { color: var(--emerald-light); }
 
+    /* ===== NOISE OVERLAY ===== */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ===== SERIF ITALIC DRAMA ===== */
+    .font-drama {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* ===== SECTION SUBTITLES ===== */
+    .section-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 17px;
+      opacity: 0.6;
+      margin-top: -12px;
+      margin-bottom: 48px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle--light {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
     /* ===== ANIMATIONS ===== */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(30px); }
@@ -134,24 +174,27 @@
       transform: translateY(0);
     }
 
-    /* ===== NAVIGATION ===== */
+    /* ===== NAVIGATION — Morphing Pill ===== */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 1200px;
       z-index: 1000;
-      padding: 16px 24px;
-      transition: all 0.4s ease;
+      padding: 14px 28px;
+      border-radius: 999px;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       background: transparent;
     }
 
     nav.scrolled {
-      background: rgba(26, 10, 46, 0.95);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 12px 24px;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      background: rgba(26, 10, 46, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 10px 28px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(212, 175, 55, 0.08);
     }
 
     .nav-inner {
@@ -229,8 +272,8 @@
     }
 
     .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+      transform: scale(1.03) translateY(-1px);
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.45), 0 0 40px rgba(212, 175, 55, 0.12);
     }
 
     /* Mobile menu */
@@ -383,8 +426,8 @@
     }
 
     .btn-gold:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.45), 0 0 60px rgba(212, 175, 55, 0.15);
     }
 
     .btn-outline-light {
@@ -1181,15 +1224,46 @@
     }
 
     .form-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+      transform: scale(1.02) translateY(-1px);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.45), 0 0 60px rgba(212, 175, 55, 0.15);
     }
 
-    /* ===== FOOTER ===== */
+    /* ===== FOOTER — Premium Rounded ===== */
     footer {
       background: var(--deep-purple);
-      padding: 48px 24px;
+      padding: 56px 24px 40px;
       text-align: center;
+      border-radius: 48px 48px 0 0;
+      margin-top: -24px;
+      position: relative;
+    }
+
+    .footer-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .footer-status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
 
     .footer-logo {
@@ -1203,16 +1277,18 @@
     .footer-logo span { color: var(--gold); }
 
     .footer-tagline {
-      color: rgba(255, 255, 255, 0.4);
-      font-size: 14px;
-      margin-bottom: 24px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 15px;
+      margin-bottom: 28px;
     }
 
     .footer-links {
       display: flex;
       justify-content: center;
       gap: 32px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .footer-links a {
@@ -1227,7 +1303,7 @@
     .footer-divider {
       width: 60px;
       height: 1px;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
       margin: 24px auto;
     }
 
@@ -1261,8 +1337,10 @@
       .contact-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       section { padding: 72px 20px; }
+
+      nav { width: 92%; top: 10px; }
 
       .nav-links { display: none; }
       .nav-toggle { display: block; }
@@ -1271,11 +1349,12 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 100%;
+        top: calc(100% + 8px);
         left: 0;
         right: 0;
         background: rgba(26, 10, 46, 0.98);
         backdrop-filter: blur(20px);
+        border-radius: 20px;
         padding: 24px;
         gap: 20px;
       }
@@ -1314,6 +1393,9 @@
 </head>
 <body>
 
+<!-- Noise Overlay -->
+<div class="noise-overlay" aria-hidden="true"></div>
+
 <!-- ===== NAVIGATION ===== -->
 <nav>
   <div class="nav-inner">
@@ -1341,8 +1423,8 @@
   <div class="hero-content">
     <img src="prestige-logo.png" alt="Prestige Facility Services WA Logo" class="hero-logo" />
     <div class="hero-badge">Perth's Trusted Property Cleaning Specialists</div>
-    <h1 class="heading-xl">Immaculate Properties.<br><em>Every Time.</em></h1>
-    <p class="hero-sub">Premium vacate, pre-sale, and property cleaning solutions for real estate agents, property managers, and homeowners across Perth.</p>
+    <h1 class="heading-xl">Immaculate Properties.<br><em>Every <span class="font-drama">Single</span> Time.</em></h1>
+    <p class="hero-sub">Premium vacate, pre-sale, and <span class="font-drama">meticulous</span> property cleaning solutions for real estate agents, property managers, and homeowners across Perth.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-gold">Request a Quote</a>
       <a href="#services" class="btn-outline-light">View Our Services</a>
@@ -1370,8 +1452,9 @@
     <div class="about-grid">
       <div class="about-text">
         <div class="section-label reveal">Why Prestige</div>
-        <h2 class="heading-lg section-title reveal">The Gold Standard in Property Cleaning</h2>
-        <p class="section-sub reveal">Prestige Facility Services delivers meticulous, inspection-ready results for property professionals who demand perfection. We don't cut corners — we clean them.</p>
+        <h2 class="heading-lg section-title reveal">The Gold Standard in <span class="font-drama">Property</span> Cleaning</h2>
+        <p class="section-subtitle reveal">eight years of trust, one unwavering standard</p>
+        <p class="section-sub reveal">Prestige Facility Services delivers meticulous, inspection-ready results for property professionals who demand <span class="font-drama">perfection</span>. We don't cut corners — we clean them.</p>
         <div class="about-features">
           <div class="about-feature reveal">
             <div class="about-icon">🏆</div>
@@ -1434,8 +1517,9 @@
 <section id="services">
   <div class="container">
     <div class="section-label reveal">Our Services</div>
-    <h2 class="heading-lg section-title reveal">Comprehensive Property Cleaning</h2>
-    <p class="section-sub reveal">From vacate cleans to pre-sale preparation — every service designed for inspection-ready results.</p>
+    <h2 class="heading-lg section-title reveal"><span class="font-drama">Comprehensive</span> Property Cleaning</h2>
+    <p class="section-subtitle reveal">from vacate to prestige — every detail, every time</p>
+    <p class="section-sub reveal">From vacate cleans to pre-sale preparation — every service designed for <span class="font-drama">inspection-ready</span> results.</p>
 
     <div class="services-grid">
       <div class="service-card reveal">
@@ -1529,7 +1613,8 @@
 <section id="detail">
   <div class="container">
     <div class="section-label reveal">The Prestige Standard</div>
-    <h2 class="heading-lg section-title reveal">What a Complete Clean Includes</h2>
+    <h2 class="heading-lg section-title reveal">What a <span class="font-drama">Complete</span> Clean Includes</h2>
+    <p class="section-subtitle section-subtitle--light reveal">no corner untouched, no detail overlooked</p>
     <p class="section-sub reveal">Every room receives meticulous attention. Here's exactly what we deliver.</p>
 
     <!-- Image showcase row -->
@@ -1615,7 +1700,8 @@
   <div class="container">
     <div class="text-center">
       <div class="section-label reveal" style="justify-content: center;">Pricing</div>
-      <h2 class="heading-lg section-title reveal">Transparent Pricing</h2>
+      <h2 class="heading-lg section-title reveal"><span class="font-drama">Transparent</span> Pricing</h2>
+      <p class="section-subtitle reveal">honest rates, no hidden charges</p>
       <p class="section-sub reveal" style="margin-left: auto; margin-right: auto;">Competitive rates based on property configuration. All prices in Australian Dollars.</p>
     </div>
 
@@ -1690,8 +1776,9 @@
   <div class="container">
     <div class="text-center">
       <div class="section-label reveal" style="justify-content: center;">How It Works</div>
-      <h2 class="heading-lg section-title reveal">Simple. Professional. Reliable.</h2>
-      <p class="section-sub reveal" style="margin-left: auto; margin-right: auto;">We make property cleaning effortless for property managers and agents.</p>
+      <h2 class="heading-lg section-title reveal">Simple. <span class="font-drama">Professional.</span> Reliable.</h2>
+      <p class="section-subtitle reveal">four steps to an immaculate property</p>
+      <p class="section-sub reveal" style="margin-left: auto; margin-right: auto;">We make property cleaning <span class="font-drama">effortless</span> for property managers and agents.</p>
     </div>
 
     <div class="process-steps">
@@ -1725,7 +1812,7 @@
     <div class="coverage-content">
       <div class="coverage-text reveal">
         <div class="section-label">Service Area</div>
-        <h2 class="heading-lg section-title">Proudly Serving Perth</h2>
+        <h2 class="heading-lg section-title">Proudly Serving <span class="font-drama">Perth</span></h2>
         <p>Prestige Facility Services currently services suburbs south of the river across the Perth metropolitan area. As our network of trusted cleaning professionals grows, we're expanding to cover all of Perth and beyond.</p>
         <p>Whether you manage a single property or an entire portfolio — we scale to meet your needs.</p>
         <div class="coverage-badge">📍 South of the River, Perth WA — Expanding Metro-Wide</div>
@@ -1851,8 +1938,9 @@
 
 <!-- ===== FOOTER ===== -->
 <footer>
+  <div class="footer-status"><span class="footer-status-dot"></span> Accepting New Clients</div>
   <img src="prestige-logo.png" alt="Prestige Facility Services WA" class="footer-logo-img" />
-  <div class="footer-tagline">Premium Property Cleaning — Perth, Western Australia</div>
+  <div class="footer-tagline">where pristine meets prestige — Perth, Western Australia</div>
   <div class="footer-links">
     <a href="#about">About</a>
     <a href="#services">Services</a>
@@ -1866,22 +1954,41 @@
 
 <!-- ===== JAVASCRIPT ===== -->
 <script>
-  // Scroll-triggered reveal animations
-  const revealElements = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('active');
-        }, index * 80);
-        revealObserver.unobserve(entry.target);
+  // Register GSAP ScrollTrigger
+  gsap.registerPlugin(ScrollTrigger);
+
+  // GSAP scroll-triggered reveal animations
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true
+        },
+        delay: (i % 4) * 0.08
       }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    );
+  });
 
-  revealElements.forEach(el => revealObserver.observe(el));
+  // Parallax on hero background image
+  gsap.to('.hero-bg', {
+    yPercent: 25,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
 
-  // Navigation scroll effect
+  // Navigation pill — scroll morph
   const nav = document.querySelector('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 60);
@@ -1913,6 +2020,62 @@
         window.scrollTo({ top: position, behavior: 'smooth' });
       }
     });
+  });
+
+  // Parallax on detail images
+  gsap.utils.toArray('.detail-img-card img').forEach(img => {
+    gsap.fromTo(img,
+      { scale: 1.1 },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: img,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      }
+    );
+  });
+
+  // Service cards stagger entrance
+  gsap.utils.toArray('.service-card').forEach((card, i) => {
+    gsap.fromTo(card,
+      { opacity: 0, y: 50, scale: 0.96 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 90%',
+          once: true
+        },
+        delay: i * 0.1
+      }
+    );
+  });
+
+  // Process steps stagger
+  gsap.utils.toArray('.process-step').forEach((step, i) => {
+    gsap.fromTo(step,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: step,
+          start: 'top 88%',
+          once: true
+        },
+        delay: i * 0.15
+      }
+    );
   });
 </script>
 
